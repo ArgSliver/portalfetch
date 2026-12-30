@@ -10,27 +10,35 @@ mapfile -t quote_lines < <(echo "$quote" | fold -s -w 42)
 
 # 3. The exact Aperture Science Logo
 mapfile -t logo_lines << 'EOF'
-              .,-:;//;:=,
-          . :H@@@MM@M#H/.,+%;,
-       ,/X+ +M@@M@MM%=,-%HMMM@X/,
-     -+@MM; $M@@MH+-,;XMMMM@MMMM@+-
-    ;@M@@M- XM@X;. -+XXXXXHHH@M@M#@/.
-  ,%MM@@MH ,@%=             .---=-=:=,.
-  =@#@@@MX.,                -%HX$$%%%+;
- =-./@M@M$                   .;@MMMM@MM:
- X@/ -$MM/                    . +MM@@@M$
-,@M@H: :@:                    . =X#@@@@-
-,@@@MMX, .                    /H- ;@M@M=
-.H@@@@M@+,                    %MM+..%#$.
- /MMMM@MMH/.                  XM@MH; =;
-  /%+%$XHH@$=              , .H@@@@MX,
-   .=--------.           -%H.,@@@@@MX,
-   .%MM@@@HHHXX$$$%+- .:$MMX =M@@MM%.
-     =XMMM@MM@MM#H;,-+HMM@M+ /MMMX=
-       =%@M@M#@$-.=$@MM@@@M; %M%=
-         ,:+$+-,/H#MMMMMMM@= =,
-               =++%%%%+/:-.
+                 .,-:;//;:=,
+             . :H@@@MM@M#H/.,+%;,
+          ,/X+ +M@@M@MM%=,-%HMMM@X/,
+        -+@MM; $M@@MH+-,;XMMMM@MMMM@+-
+       ;@M@@M- XM@X;. -+XXXXXHHH@M@M#@/.
+     ,%MM@@MH ,@%=             .---=-=:=,.
+     =@#@@@MX.,                -%HX$$%%%+;
+    =-./@M@M$                   .;@MMMM@MM:
+    X@/ -$MM/                    . +MM@@@M$
+   ,@M@H: :@:                    . =X#@@@@-
+   ,@@@MMX, .                    /H- ;@M@M=
+   .H@@@@M@+,                    %MM+..%#$.
+    /MMMM@MMH/.                  XM@MH; =;
+     /%+%$XHH@$=              , .H@@@@MX,
+      .=--------.           -%H.,@@@@@MX,
+      .%MM@@@HHHXX$$$%+- .:$MMX =M@@MM%.
+        =XMMM@MM@MM#H;,-+HMM@M+ /MMMX=
+          =%@M@M#@$-.=$@MM@@@M; %M%=
+            ,:+$+-,/H#MMMMMMM@= =,
+                  =++%%%%+/:-.
 EOF
+
+# Center portal logo
+# logo_width=0
+# for line in "$logo_lines[@]}"; do
+#        (( ${#line} > logo_width )) && logo_width=${#line}
+# done
+# printf -v logo_pad '%*s' $(( (46 - logo_width) / 2)) ''
+
 
 # Portal Amber Color
 ORANGE='\033[38;5;214m'
@@ -41,7 +49,7 @@ echo -e "${ORANGE}--------------------------------------------------------------
 
 # Draw the 27 lines of the UI
 for i in {0..26}; do
-    
+
     # --- LEFT PANE (System Info) ---
     if [ $i -eq 0 ]; then
         left="Forms FORM-29827281-12:"
